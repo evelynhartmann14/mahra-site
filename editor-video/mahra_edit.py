@@ -292,6 +292,15 @@ def cmd_render(a):
     }
     if logo: shutil.copy(logo, pub / ('logo' + Path(logo).suffix)); props['logo'] = 'logo' + Path(logo).suffix
     if a.fg: shutil.copy(a.fg, pub / 'fg.webm'); props['fgVideo'] = 'fg.webm'
+    if a.overlays:
+        ov = json.loads(Path(a.overlays).read_text())
+        for i, o in enumerate(ov):
+            dst = f'ov{i}{Path(o["src"]).suffix.lower()}'; shutil.copy(o['src'], pub / dst); o['src'] = dst
+        props['overlays'] = ov
+    if a.cta_bg:
+        shutil.copy(a.cta_bg, pub / ('ctabg' + Path(a.cta_bg).suffix.lower())); props['ctaBg'] = 'ctabg' + Path(a.cta_bg).suffix.lower()
+        if not a.logo and b.get('logo_on_light') and not a.no_logo:
+            lg = b['dir'] / b['logo_on_light']; shutil.copy(lg, pub / ('logo' + lg.suffix)); props['logo'] = 'logo' + lg.suffix
     pf = Path(tempfile.mktemp(suffix='.json')); pf.write_text(json.dumps(props, ensure_ascii=False))
     out = Path(a.output).resolve()
     if a.still is not None:
@@ -329,7 +338,7 @@ def main():
     p = sp.add_parser('render'); p.add_argument('video'); p.add_argument('output'); p.add_argument('--words'); p.add_argument('--titles')
     p.add_argument('--brand', default='mahra'); p.add_argument('--no-logo', action='store_true')
     p.add_argument('--style', choices=['elegante', 'tiktok']); p.add_argument('--cta', help='texto final ("" = sem tela final)'); p.add_argument('--cta-sec', type=float, default=2.5)
-    p.add_argument('--logo'); p.add_argument('--fg'); p.add_argument('--words-per-line', type=int, default=4); p.add_argument('--caption-y', type=float, default=0.72)
+    p.add_argument('--logo'); p.add_argument('--fg'); p.add_argument('--overlays', help='json [{src,start,end,y?,width?}]'); p.add_argument('--cta-bg'); p.add_argument('--words-per-line', type=int, default=4); p.add_argument('--caption-y', type=float, default=0.72)
     p.add_argument('--still', type=int); p.set_defaults(f=cmd_render)
     p = sp.add_parser('export'); p.add_argument('input'); p.add_argument('output'); p.add_argument('--preset', choices=list(PRESETS), default='reels'); p.set_defaults(f=cmd_export)
     a = ap.parse_args(); a.f(a)
