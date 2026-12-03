@@ -294,11 +294,11 @@ const Actions: React.FC<{e: Extract<El, {type: 'actions'}>; dur: number; p: Stor
 const EndCard: React.FC<{e: NonNullable<StoryProps['end']>; p: StoryProps}> = ({e, p}) => {
   const s = useIn(0); const b = useIn(8); const c = useIn(14);
   return (
-    <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', opacity: s}}>
+    <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', flexDirection: 'column', opacity: s}}>
       <Img src={staticFile(e.bg)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover'}} />
       <Img src={staticFile(e.logo)} style={{width: p.width * 0.6, position: 'relative', opacity: b, transform: `translateY(${interpolate(b, [0, 1], [30, 0])}px)`}} />
-      <div style={{position: 'relative', marginTop: 50, textAlign: 'center', opacity: c, transform: `translateY(${interpolate(c, [0, 1], [30, 0])}px)`}}>
-        <div style={{fontFamily: SANS, fontWeight: 600, fontSize: 54, color: C.ink}}>{e.top}</div>
+      <div style={{position: 'relative', marginTop: 50, textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%', opacity: c, transform: `translateY(${interpolate(c, [0, 1], [30, 0])}px)`}}>
+        <div style={{fontFamily: SANS, fontWeight: 600, fontSize: 54, color: C.bordo}}>{e.top}</div>
         <div style={{fontFamily: SERIF, fontStyle: 'italic', fontWeight: 600, fontSize: 80, color: C.bordo}}>{e.bottom}</div>
       </div>
     </AbsoluteFill>
