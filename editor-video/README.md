@@ -37,6 +37,23 @@ Extras:
 
 `titulos.json`: `[{"text": "Novo perfume árabe", "start": 0, "end": 2.2}]`
 
+## Estilo "Story" (padrão da Mahra a partir de dez/2026)
+
+Inspirado nas referências aprovadas: legenda uma palavra por vez (palavras-chave em Cormorant itálico rosé),
+títulos em duas fontes atrás da pessoa, cards estilo tela de celular, produtos recortados nas laterais,
+logo branca translúcida embaixo e fundo escurecido para destacar a pessoa.
+
+```bash
+/opt/video-tools/spotlight.py cortado.mp4 luz.mp4 --fg pessoa.webm   # sombra no fundo + pessoa recortada
+mahra-edit cutout produto.png produto_recortado.png                  # BEN2, sem o fundo branco
+mahra-edit story story.json final.mp4 [--still 90]                    # monta tudo (Remotion, composição "Story")
+```
+
+Tipos de elemento no `story.json`: `headline`, `notify`, `qr`, `checklist`, `product` (com `ring` para destacar um ponto),
+`copies`, `verified`, `badge`, `chat`, `actions`, e `end` para a tela final.
+Regra de layout: rosto livre; cards à esquerda na altura do peito (`y` ≈ 0.6), produtos nos cantos de baixo,
+legenda logo abaixo do queixo (`captionY` ≈ 0.565).
+
 ## Marcas
 
 Cada pasta em `brands/` tem um `brand.json` (cores, fontes, logo, chamada final e vocabulário da transcrição).

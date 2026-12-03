@@ -309,6 +309,35 @@ def cmd_render(a):
         run(['npx', 'remotion', 'render', 'src/index.ts', 'Reel', out, f'--props={pf}', '--codec=h264', '--crf=18',
              f'--concurrency={os.cpu_count()}', '--audio-codec=aac'], cwd=REMOTION)
 
+# ---------------- Story (estilo referência: palavra a palavra, títulos atrás da pessoa, cards) ----------------
+def cmd_story(a):
+    spec = json.loads(Path(a.spec).read_text())
+    pub = REMOTION / 'public'; pub.mkdir(exist_ok=True)
+    for f in pub.iterdir():
+        if f.is_file(): f.unlink()
+    seen = {}
+    def put(path):
+        if path not in seen:
+            name = f'a{len(seen)}{Path(path).suffix.lower()}'; shutil.copy(path, pub / name); seen[path] = name
+        return seen[path]
+    def walk(o):
+        if isinstance(o, dict):
+            return {k: (put(v) if k in ('src', 'video', 'fg', 'logo', 'bg') and isinstance(v, str) and os.path.exists(v) else walk(v)) for k, v in o.items()}
+        if isinstance(o, list): return [walk(x) for x in o]
+        return o
+    info = probe(spec['video'])
+    props = walk(spec)
+    if isinstance(props.get('words'), str): props['words'] = json.loads(Path(spec['words']).read_text())
+    props.update(durationSec=info['duration'], fps=round(info['fps']), width=info['width'], height=info['height'])
+    props.setdefault('captionY', 0.645); props.setdefault('logoOpacity', 0.45); props.setdefault('keywords', [])
+    pf = Path(tempfile.mktemp(suffix='.json')); pf.write_text(json.dumps(props, ensure_ascii=False))
+    out = Path(a.output).resolve()
+    if a.still is not None:
+        run(['npx', 'remotion', 'still', 'src/index.ts', 'Story', out, f'--frame={a.still}', f'--props={pf}'], cwd=REMOTION)
+    else:
+        run(['npx', 'remotion', 'render', 'src/index.ts', 'Story', out, f'--props={pf}', '--codec=h264', '--crf=17',
+             f'--concurrency={os.cpu_count()}', '--audio-codec=aac'], cwd=REMOTION)
+
 # ---------------- export ----------------
 PRESETS = {'reels': (1080, 1920), 'tiktok': (1080, 1920), 'shorts': (1080, 1920), 'youtube': (1920, 1080), 'feed': (1080, 1350), 'quadrado': (1080, 1080)}
 def cmd_export(a):
@@ -340,6 +369,7 @@ def main():
     p.add_argument('--style', choices=['elegante', 'tiktok']); p.add_argument('--cta', help='texto final ("" = sem tela final)'); p.add_argument('--cta-sec', type=float, default=2.5)
     p.add_argument('--logo'); p.add_argument('--fg'); p.add_argument('--overlays', help='json [{src,start,end,y?,width?}]'); p.add_argument('--cta-bg'); p.add_argument('--words-per-line', type=int, default=4); p.add_argument('--caption-y', type=float, default=0.72)
     p.add_argument('--still', type=int); p.set_defaults(f=cmd_render)
+    p = sp.add_parser('story'); p.add_argument('spec'); p.add_argument('output'); p.add_argument('--still', type=int); p.set_defaults(f=cmd_story)
     p = sp.add_parser('export'); p.add_argument('input'); p.add_argument('output'); p.add_argument('--preset', choices=list(PRESETS), default='reels'); p.set_defaults(f=cmd_export)
     a = ap.parse_args(); a.f(a)
 
