@@ -1,0 +1,16 @@
+{
+ "name": "Mahra Importados",
+ "style": "elegante",
+ "fontTitle": "Cormorant Garamond",
+ "fontCaption": "Cormorant Garamond",
+ "colors": {
+  "primary": "#8E0115",
+  "accent": "#C77A86",
+  "light": "#F4EFF0",
+  "text": "#FFFFFF"
+ },
+ "logo": "logo_clara.png",
+ "cta": "Compre pelo link na bio",
+ "vocab": "Mahra Importados, @mahra.br. Perfumes árabes, oud, âmbar, baunilha, almíscar, skincare coreano, kojic, Clube Mahra. Celimax, Retinal Shot, Numbuzin, Victoria's Secret, lote, QR Code, direct, WhatsApp.",
+ "logo_on_light": "logo_bordo.png"
+}
