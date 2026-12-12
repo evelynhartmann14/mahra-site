@@ -29,6 +29,6 @@ cp "$HERE/remotion/package.json" "$HERE/remotion/tsconfig.json" "$HERE/remotion/
 cp "$HERE/remotion/src/"* "$RS/src/"
 (cd "$RS" && npm install -s --no-audit --no-fund)
 
-mkdir -p /opt/video-tools && cp "$HERE/mahra_edit.py" "$HERE/spotlight.py" /opt/video-tools/ && chmod +x /opt/video-tools/*.py
+mkdir -p /opt/video-tools && cp "$HERE/mahra_edit.py" "$HERE/spotlight.py" "$HERE/trilha.py" /opt/video-tools/ && chmod +x /opt/video-tools/*.py
 ln -sf /opt/video-tools/mahra_edit.py /usr/local/bin/mahra-edit
 echo "editor de vídeo pronto: mahra-edit -h"
