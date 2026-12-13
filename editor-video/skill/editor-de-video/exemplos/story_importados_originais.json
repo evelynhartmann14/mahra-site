@@ -1,0 +1,289 @@
+{
+ "video": "work/luz.mp4",
+ "fg": "work/pessoa.webm",
+ "words": "work/cortado.words.json",
+ "logo": "assets/logo_branca.png",
+ "logoOpacity": 0.42,
+ "captionY": 0.8,
+ "keywords": [
+  "importado",
+  "baratinho",
+  "lote",
+  "qr",
+  "code",
+  "autenticidade",
+  "versão",
+  "embalagem",
+  "oficiais",
+  "código",
+  "base",
+  "frasco",
+  "acabamentos",
+  "atenção",
+  "copiados",
+  "procedência",
+  "mahra",
+  "originais",
+  "exclusivamente",
+  "direct",
+  "whatsapp",
+  "fotos",
+  "salva",
+  "compartilha",
+  "importados",
+  "skincare"
+ ],
+ "end": {
+  "bg": "assets/end_bg.png",
+  "logo": "assets/logo_bordo.png",
+  "top": "fale com a gente no",
+  "bottom": "direct ou WhatsApp",
+  "sec": 2.4
+ },
+ "elements": [
+  {
+   "type": "headline",
+   "kicker": "antes de comprar",
+   "top": "importado",
+   "bottom": "baratinho?",
+   "start": 0.0,
+   "end": 2.95
+  },
+  {
+   "type": "notify",
+   "app": "OFERTA RELÂMPAGO",
+   "title": "Perfume importado",
+   "body": "de R$ 399 por R$ 49,90 🔥",
+   "stamp": "pode ser falso",
+   "stampAt": 2.97,
+   "start": 0.5,
+   "end": 4.45,
+   "y": 0.63
+  },
+  {
+   "type": "headline",
+   "kicker": "não caia em golpe",
+   "top": "3 sinais",
+   "bottom": "de que é original",
+   "start": 2.97,
+   "end": 4.45
+  },
+  {
+   "type": "headline",
+   "kicker": "sinal 1",
+   "top": "lote +",
+   "bottom": "QR code",
+   "start": 4.5,
+   "end": 8.85
+  },
+  {
+   "type": "qr",
+   "src": "assets/qr.png",
+   "lote": "LOTE 2H0473",
+   "start": 5.0,
+   "end": 8.85,
+   "y": 0.63
+  },
+  {
+   "type": "product",
+   "src": "assets/celimax.png",
+   "side": "right",
+   "h": 0.3,
+   "y": 0.9500000000000001,
+   "rotate": 8,
+   "start": 4.7,
+   "end": 8.85
+  },
+  {
+   "type": "headline",
+   "kicker": "sinal 2",
+   "top": "versão +",
+   "bottom": "embalagem",
+   "start": 8.9,
+   "end": 13.5
+  },
+  {
+   "type": "checklist",
+   "title": "compare com o oficial",
+   "items": [
+    {
+     "text": "versão",
+     "at": 9.45
+    },
+    {
+     "text": "embalagem",
+     "at": 10.33
+    },
+    {
+     "text": "informações",
+     "at": 11.62
+    }
+   ],
+   "start": 9.0,
+   "end": 13.5,
+   "y": 0.63
+  },
+  {
+   "type": "product",
+   "src": "assets/numbuzin.png",
+   "side": "right",
+   "h": 0.17,
+   "y": 0.9500000000000001,
+   "x": 0.0,
+   "rotate": -6,
+   "start": 9.2,
+   "end": 13.5
+  },
+  {
+   "type": "headline",
+   "kicker": "sinal 3",
+   "top": "código",
+   "bottom": "na base",
+   "start": 13.55,
+   "end": 18.75
+  },
+  {
+   "type": "product",
+   "src": "assets/vs_velvet.png",
+   "side": "left",
+   "h": 0.3,
+   "y": 0.96,
+   "x": 0.05,
+   "start": 13.7,
+   "end": 18.75,
+   "ring": {
+    "x": 0.5,
+    "y": 0.96,
+    "r": 70,
+    "at": 15.6,
+    "label": "lote · 4N0525"
+   }
+  },
+  {
+   "type": "product",
+   "src": "assets/vs_vanilla.png",
+   "side": "right",
+   "h": 0.24,
+   "y": 0.9500000000000001,
+   "x": 0.2,
+   "rotate": -4,
+   "start": 16.9,
+   "end": 18.75
+  },
+  {
+   "type": "product",
+   "src": "assets/vs_coconut.png",
+   "side": "right",
+   "h": 0.26,
+   "y": 0.9500000000000001,
+   "x": 0.04,
+   "rotate": 5,
+   "start": 17.4,
+   "end": 18.75
+  },
+  {
+   "type": "headline",
+   "kicker": "atenção",
+   "top": "tudo isso",
+   "bottom": "pode ser copiado",
+   "start": 18.8,
+   "end": 23.75
+  },
+  {
+   "type": "copies",
+   "label": "selos e códigos copiados",
+   "at": 22.0,
+   "start": 19.8,
+   "end": 23.75,
+   "y": 0.63
+  },
+  {
+   "type": "headline",
+   "kicker": "o que importa",
+   "top": "procedência",
+   "bottom": "de verdade",
+   "start": 23.8,
+   "end": 28.05
+  },
+  {
+   "type": "verified",
+   "title": "Fornecedor confiável",
+   "body": "origem comprovada do produto",
+   "start": 24.4,
+   "end": 28.05,
+   "y": 0.63
+  },
+  {
+   "type": "headline",
+   "kicker": "aqui na mahra",
+   "top": "só",
+   "bottom": "originais",
+   "start": 28.1,
+   "end": 32.95
+  },
+  {
+   "type": "badge",
+   "text": "PRODUTOS ORIGINAIS • MAHRA IMPORTADOS • ",
+   "logo": "assets/logo_bordo.png",
+   "start": 29.0,
+   "end": 32.95,
+   "y": 0.63
+  },
+  {
+   "type": "headline",
+   "kicker": "direct ou whatsapp",
+   "top": "peça fotos",
+   "bottom": "antes de comprar",
+   "start": 33.0,
+   "end": 39.7
+  },
+  {
+   "type": "chat",
+   "msgs": [
+    {
+     "from": "cliente",
+     "text": "oi! me manda fotos do produto? 🙏",
+     "at": 33.4
+    },
+    {
+     "from": "mahra",
+     "text": "claro! enviando agora 📸",
+     "at": 35.6
+    }
+   ],
+   "thumbs": [
+    {
+     "src": "assets/vs_velvet.png",
+     "at": 36.3
+    },
+    {
+     "src": "assets/celimax.png",
+     "at": 36.7
+    },
+    {
+     "src": "assets/numbuzin.png",
+     "at": 37.1
+    }
+   ],
+   "start": 33.1,
+   "end": 39.7,
+   "y": 0.63
+  },
+  {
+   "type": "headline",
+   "kicker": "pra não esquecer",
+   "top": "salva",
+   "bottom": "e compartilha",
+   "start": 39.8,
+   "end": 45.2
+  },
+  {
+   "type": "actions",
+   "saveAt": 41.2,
+   "shareAt": 42.26,
+   "start": 40.2,
+   "end": 45.2,
+   "y": 0.63
+  }
+ ]
+}
